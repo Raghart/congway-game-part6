@@ -2,8 +2,9 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 export class Congway {
-    constructor(filename) {
+    constructor(filename, iterations = 0) {
         this.filename = filename;
+        this.iterations = iterations;
         this.rleMatrix = this.processRLE();
         this.board = Array.from({ length: 4 }, () => Array.from({ length: 4 }, () => "b"));
     };
@@ -35,5 +36,9 @@ export class Congway {
                 }
             };
         };
+    };
+
+    evolveLife(iterations = this.iterations) {
+        
     };
 };
