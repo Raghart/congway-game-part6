@@ -43,6 +43,18 @@ export class Congway {
     };
 
     evolveBoard(matrix = this.rleMatrix) {
+        console.log(matrix)
+        const boardEvolved = [];
+        for(let row=0; row < matrix.length; row++) {
+            const evolvedRow = [];
+            for(let col=0; col < matrix[0].length; col++) {
+                if (matrix[row][col] === "o") {
+                    
+                }
+            };
+            boardEvolved.push(evolvedRow);
+        };
+        console.log(boardEvolved);
         return [["b","b","b"],["b","b","b"],["b","b","b"]];
     };
 };
