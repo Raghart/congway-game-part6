@@ -12,4 +12,9 @@ describe("it returns a matrix of the expected file", () => {
         const congwayGame = new Congway("blinker");
         expect(congwayGame.processRLE()).to.deep.equal([["o","o","o"]]);
     });
+
+    test("it returns a 3x3 matrix when reading a glider file", () => {
+        const congwayGame = new Congway("glider");
+        expect(congwayGame.processRLE()).to.deep.equal([["b","o","b"],["b","b","o"],["o","o","o"]]);
+    });
 });
