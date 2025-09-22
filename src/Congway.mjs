@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-export class CongwayGame {
+export class Congway {
     constructor(filename) {
         this.filename = filename;
     };
