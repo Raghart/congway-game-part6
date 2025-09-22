@@ -17,6 +17,7 @@ export class Congway {
         const fileHeader = fileSpecs.split("\n").find(line => line.startsWith("#N ")).trim();
         switch(fileHeader) {
             case "#N Block": return [["o","o"],["o","o"]];
+            case "#N Blinker": return [["o","o","o"]];
         } 
     };
 };
