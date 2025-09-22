@@ -41,4 +41,8 @@ export class Congway {
     evolveLife(iterations = this.iterations) {
         
     };
+
+    evolveBoard(matrix = this.rleMatrix) {
+        return [["b","b","b"],["b","b","b"],["b","b","b"]];
+    };
 };
