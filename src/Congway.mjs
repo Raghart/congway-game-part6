@@ -1,17 +1,14 @@
-import { isString } from "lodash";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 export class Congway {
     constructor(filename) {
         this.filename = filename;
-        this.rleMatrix = [];
+        this.rleMatrix = this.processRLE();
+        this.board = Array.from({ length: 4 }, () => Array.from({ length: 4 }, () => "b"));
     };
 
-    get getBoard() {
-        return ([["b","b","b","b"],["b","o","o","b"],["b","o","o","b"],["b","b","b","b"],
-    ]);
-    }
+    get getBoard() { return this.board; };
 
     getRLE() {
         const filePath = join(__dirname,"blocks",`${this.filename}.rle`);
@@ -28,6 +25,15 @@ export class Congway {
     };
 
     dropBlock() {
+        const middleRow = Math.floor((this.board[0].length - this.rleMatrix[0].length ) / 2);
+        const middleCol = Math.floor((this.board.length - this.rleMatrix.length) / 2);
 
-    }
+        for (let row=0; row < this.rleMatrix.length; row++) {
+            for(let col=0; col < this.rleMatrix[0].length; col++) {
+                if (this.rleMatrix[row][col] === "o") {
+                    this.board[middleCol + row][middleRow + col] = this.rleMatrix[row][col]; 
+                }
+            };
+        };
+    };
 };
