@@ -18,6 +18,7 @@ export class Congway {
         switch(fileHeader) {
             case "#N Block": return [["o","o"],["o","o"]];
             case "#N Blinker": return [["o","o","o"]];
+            case "#N Glider": return [["b","o","b"],["b","b","o"],["o","o","o"]];
         } 
     };
 };
