@@ -8,7 +8,7 @@ export class Congway {
         this.rleMatrix = [];
     };
 
-    get board() {
+    get getBoard() {
         return ([["b","b","b","b"],["b","o","o","b"],["b","o","o","b"],["b","b","b","b"],
     ]);
     }
