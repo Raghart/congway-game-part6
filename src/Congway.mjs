@@ -8,6 +8,11 @@ export class Congway {
         this.rleMatrix = [];
     };
 
+    get board() {
+        return ([["b","b","b","b"],["b","o","o","b"],["b","o","o","b"],["b","b","b","b"],
+    ]);
+    }
+
     getRLE() {
         const filePath = join(__dirname,"blocks",`${this.filename}.rle`);
         return readFileSync(filePath, "utf-8");
@@ -21,4 +26,8 @@ export class Congway {
             case "#N Glider": return [["b","o","b"],["b","b","o"],["o","o","o"]];
         } 
     };
+
+    dropBlock() {
+
+    }
 };
