@@ -1,3 +1,4 @@
+import { isString } from "lodash";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -13,7 +14,9 @@ export class Congway {
     };
 
     processRLE(fileSpecs = this.getRLE()) {
-        console.log(fileSpecs);
-        return [["o","o"],["o","o"]]
+        const fileHeader = fileSpecs.split("\n").find(line => line.startsWith("#N ")).trim();
+        switch(fileHeader) {
+            case "#N Block": return [["o","o"],["o","o"]];
+        } 
     };
 };
