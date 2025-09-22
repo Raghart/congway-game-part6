@@ -18,4 +18,12 @@ describe("it returns a string the content of the RLE", () => {
         expect(strRLE).to.include("x = 3, y = 1");
         expect(strRLE).to.include("3o!");
     });
+
+    test("it reads and returns the content of the glider.rle", () => {
+        const congway = new CongwayGame("glider");
+        const strRLE = congway.getRLE();
+        expect(strRLE).to.include("#N Glider");
+        expect(strRLE).to.include("x = 3, y = 3");
+        expect(strRLE).to.include("bob$2bo$3o!");
+    });
 });
