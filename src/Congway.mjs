@@ -53,8 +53,10 @@ export class Congway {
                     for(let col=0; col < 3; col++) {
                         if (matrix[rowIdx - 1]?.[colIDx + col - 1] === "o") numNeighbor++
                     };
-                };
 
+                    if (matrix[rowIdx][colIDx + 1] === "o") numNeighbor++;
+                };
+                console.log(numNeighbor)
                 
                 if (numNeighbor <= 1) return "b";
                 return "b";
