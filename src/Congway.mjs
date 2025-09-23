@@ -42,25 +42,31 @@ export class Congway {
         
     };
 
+    checkForNeighbors(matrix, rowIdx, colIdx) {
+        let numNeighbor = 0;
+        for(let col=0; col < 3; col++) {
+            if (matrix[rowIdx - 1]?.[colIdx + col - 1] === "o") numNeighbor++
+        };
+
+        if (matrix[rowIdx]?.[colIdx + 1] === "o") numNeighbor++;
+
+        if (matrix[rowIdx]?.[colIdx - 1] === "o") numNeighbor++;
+
+        for (let col=0; col < 3; col++) {
+            if(matrix[rowIdx + 1]?.[colIdx - 1 + col] === "o") numNeighbor++;
+        };
+
+        return numNeighbor;
+    }
+
     evolveBoard(matrix = this.rleMatrix) {
         console.log(matrix)
         const boardEvolved = matrix.map((rowList, rowIdx) => {
-            return rowList.map((colData, colIDx) => {
+            return rowList.map((colData, colIdx) => {
                 let numNeighbor = 0;
 
                 if (colData === "o") {
-                    // checking neighbor in the 3 row above
-                    for(let col=0; col < 3; col++) {
-                        if (matrix[rowIdx - 1]?.[colIDx + col - 1] === "o") numNeighbor++
-                    };
-
-                    if (matrix[rowIdx]?.[colIDx + 1] === "o") numNeighbor++;
-
-                    if (matrix[rowIdx]?.[colIDx - 1] === "o") numNeighbor++;
-
-                    for (let col=0; col < 3; col++) {
-                        if(matrix[rowIdx + 1]?.[colIDx - 1 + col] === "o") numNeighbor++;
-                    }
+                    numNeighbor = this.checkForNeighbors(matrix, rowIdx, colIdx) 
                 };
                 console.log(numNeighbor)
                 
