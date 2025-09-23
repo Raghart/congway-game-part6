@@ -8,5 +8,7 @@ describe("the ouputLife method outputs in a RLE file the expected information", 
         congwayGame.outputLife();
 
         expect(congwayGame.getRLE("output")).to.include("#N Output");
+        expect(congwayGame.getRLE("output")).to.include("x = 2, y = 2, rule = B3/S23");
+        expect(congwayGame.getRLE("output")).to.include("2o$2o!");
     });
 });
