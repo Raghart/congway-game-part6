@@ -126,13 +126,26 @@ describe("the board plays according to the Congway Game's rules", () => {
         const congwayGame = new Congway("blinker");
         congwayGame.dropBlock();
         
-        console.log(congwayGame.evolveBoard())
         expect(congwayGame.evolveBoard()).to.deep.equal(
             [
                 ["b","o","b","b"],
                 ["b","o","b","b"],
                 ["b","o","b","b"],
                 ["b","b","b","b"],
+            ]
+        )
+    });
+
+    test("evolving the glider returns the expected matrix", () => {
+        const congwayGame = new Congway("glider");
+        congwayGame.dropBlock();
+        
+        expect(congwayGame.evolveBoard()).to.deep.equal(
+            [
+                ["b","b","b","b"],
+                ["o","b","o","b"],
+                ["b","o","o","b"],
+                ["b","o","b","b"],
             ]
         )
     });
