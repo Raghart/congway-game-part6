@@ -75,9 +75,12 @@ export class Congway {
                 }
             });
         });
+        const maxRow = Math.max(...rowsAlive);
+        const maxCol = Math.min(...rowsAlive); 
+        const minRow = Math.max(...colsAlive); 
+        const minCol = Math.min(...colsAlive);
 
-        return { maxRow: Math.max(...rowsAlive), maxCol: Math.min(...rowsAlive), 
-            minRow: Math.max(...colsAlive), minCol: Math.min(...colsAlive) };
+        return { maxRow, maxCol, minRow, minCol };
     }
 
     get boardEcuation() {
@@ -88,6 +91,7 @@ export class Congway {
         const outputPath = join(__dirname, "blocks", "output.rle");
         const outputHeader = "#N Output";
         const blockRules = "x = 2, y = 2, rule = B3/S23";
+        this.boundingBoard
         const blockEcuation = this.boardEcuation;
         const outputSpecs = `${outputHeader}\n${blockRules}\n${blockEcuation}`;
         writeFileSync(outputPath, outputSpecs);
