@@ -66,7 +66,10 @@ export class Congway {
     outputLife() {
         const outputPath = join(__dirname, "blocks", "output.rle");
         const outputHeader = "#N Output";
-        writeFileSync(outputPath, outputHeader);
+        const blockRules = "x = 2, y = 2, rule = B3/S23";
+        const blockEcuation = "2o$2o!";
+        const outputSpecs = `${outputHeader}\n${blockRules}\n${blockEcuation}`;
+        writeFileSync(outputPath, outputSpecs);
     }
 
     evolveBoard(matrix = this.board) {
