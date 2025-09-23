@@ -107,4 +107,18 @@ describe("the board plays according to the Congway Game's rules", () => {
 
         expect(congwayGame.checkForNeighbors(testMatrix,1,1)).to.equal(8);
     });
+
+    test("evolving the block results in the same matrix", () => {
+        const congwayGame = new Congway("block");
+        congwayGame.dropBlock();
+        
+        expect(congwayGame.evolveBoard()).to.deep.equal(
+            [
+                ["b","b","b","b"],
+                ["b","o","o","b"],
+                ["b","o","o","b"],
+                ["b","b","b","b"],
+            ]
+        )
+    });
 });
