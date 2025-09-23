@@ -11,8 +11,8 @@ export class Congway {
 
     get getBoard() { return this.board; };
 
-    getRLE() {
-        const filePath = join(__dirname,"blocks",`${this.filename}.rle`);
+    getRLE(filename = this.filename) {
+        const filePath = join(__dirname,"blocks",`${filename}.rle`);
         return readFileSync(filePath, "utf-8");
     };
 
