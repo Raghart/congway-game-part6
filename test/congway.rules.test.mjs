@@ -100,4 +100,11 @@ describe("the board plays according to the Congway Game's rules", () => {
 
         expect(congwayGame.checkForNeighbors(testMatrix,1,1)).to.equal(4);
     });
+
+    test("the method checkForNeighbors returns the 8 nearby neighbors", () => {
+        const congwayGame = new Congway("block");
+        const testMatrix = [["o","o","o",],["o","o","o",],["o","o","o",]];
+
+        expect(congwayGame.checkForNeighbors(testMatrix,1,1)).to.equal(8);
+    });
 });
