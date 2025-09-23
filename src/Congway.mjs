@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 export class Congway {
@@ -61,6 +61,12 @@ export class Congway {
         };
 
         return numNeighbor;
+    }
+
+    outputLife() {
+        const outputPath = join(__dirname, "blocks", "output.rle");
+        const outputHeader = "#N Output";
+        writeFileSync(outputPath, outputHeader);
     }
 
     evolveBoard(matrix = this.board) {
