@@ -46,4 +46,15 @@ describe("it modifies the block inserted in the board according to the Congway G
             ["b","b","b"],
         ]);
     });
+
+    test("An alive cell with only one neighbor in the left dies, as if by solitude", () => {
+        const congwayGame = new Congway("block");
+        const testMatrix = [["b","b","b",],["o","o","b",],["b","b","b",]];
+        
+        expect(congwayGame.evolveBoard(testMatrix)).to.deep.equal([
+            ["b","b","b"],
+            ["b","b","b"],
+            ["b","b","b"],
+        ]);
+    });
 });
