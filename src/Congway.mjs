@@ -49,6 +49,7 @@ export class Congway {
                 let neighborNum = 0;
 
                 if (colData === "o") {
+                    // checking neighbor in the 3 row above
                     for(let col=0; col < 3; col++) {
                         if (matrix[rowIdx - 1]?.[colIDx + col - 1] === "o") neighborNum++
                     }
