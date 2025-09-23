@@ -39,12 +39,11 @@ export class Congway {
     };
 
     evolveLife(iterations = this.iterations) {
-        return [
-                ["b","b","b","b"],
-                ["b","o","o","b"],
-                ["b","o","o","b"],
-                ["b","b","b","b"],
-            ]
+        for (let i=0; i < iterations; i++) {
+            this.board = this.evolveBoard();
+        };
+
+        return this.board;
     };
 
     checkForNeighbors(matrix, rowIdx, colIdx) {
@@ -68,7 +67,6 @@ export class Congway {
         const boardEvolved = matrix.map((rowList, rowIdx) => {
             return rowList.map((colData, colIdx) => {
                 const numNeighbor = this.checkForNeighbors(matrix, rowIdx, colIdx);
-                console.log(numNeighbor);
                 
                 if (colData === "b" && numNeighbor === 3) return "o";
                 if (numNeighbor <= 1) return "b";

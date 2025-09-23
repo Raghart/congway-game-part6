@@ -14,6 +14,6 @@ describe("evolveLife transform the board X number of times", () => {
                 ["b","o","o","b"],
                 ["b","b","b","b"],
             ]
-        )
+        );
     });
 });
