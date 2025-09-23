@@ -7,6 +7,7 @@ describe("it modifies the block inserted in the board according to the Congway G
         const congwayGame = new Congway("block");
         const testMatrix = [["b","b","b",],["b","o","b",],["b","b","b",]];
         
+        expect(congwayGame.checkForNeighbors(testMatrix)).to.equal(0);
         expect(congwayGame.evolveBoard(testMatrix)).to.deep.equal([
             ["b","b","b"],
             ["b","b","b"],
@@ -18,6 +19,7 @@ describe("it modifies the block inserted in the board according to the Congway G
         const congwayGame = new Congway("block");
         const testMatrix = [["b","o","b",],["b","o","b",],["b","b","b",]];
         
+        expect(congwayGame.checkForNeighbors(testMatrix,1,1)).to.equal(1);
         expect(congwayGame.evolveBoard(testMatrix)).to.deep.equal([
             ["b","b","b"],
             ["b","b","b"],
@@ -28,7 +30,7 @@ describe("it modifies the block inserted in the board according to the Congway G
     test("An alive cell with only one neighbor in the up corner dies, as if by solitude", () => {
         const congwayGame = new Congway("block");
         const testMatrix = [["b","b","o",],["b","o","b",],["b","b","b",]];
-        
+
         expect(congwayGame.evolveBoard(testMatrix)).to.deep.equal([
             ["b","b","b"],
             ["b","b","b"],
@@ -39,7 +41,8 @@ describe("it modifies the block inserted in the board according to the Congway G
     test("An alive cell with only one neighbor in the right dies, as if by solitude", () => {
         const congwayGame = new Congway("block");
         const testMatrix = [["b","b","b",],["b","o","o",],["b","b","b",]];
-        
+
+        expect(congwayGame.checkForNeighbors(testMatrix,1,1)).to.equal(1);
         expect(congwayGame.evolveBoard(testMatrix)).to.deep.equal([
             ["b","b","b"],
             ["b","b","b"],
@@ -50,7 +53,8 @@ describe("it modifies the block inserted in the board according to the Congway G
     test("An alive cell with only one neighbor in the left dies, as if by solitude", () => {
         const congwayGame = new Congway("block");
         const testMatrix = [["b","b","b",],["o","o","b",],["b","b","b",]];
-        
+
+        expect(congwayGame.checkForNeighbors(testMatrix,1,1)).to.equal(1);
         expect(congwayGame.evolveBoard(testMatrix)).to.deep.equal([
             ["b","b","b"],
             ["b","b","b"],
@@ -62,6 +66,7 @@ describe("it modifies the block inserted in the board according to the Congway G
         const congwayGame = new Congway("block");
         const testMatrix = [["b","b","b",],["b","o","b",],["b","b","o",]];
         
+        expect(congwayGame.checkForNeighbors(testMatrix,1,1)).to.equal(1);
         expect(congwayGame.evolveBoard(testMatrix)).to.deep.equal([
             ["b","b","b"],
             ["b","b","b"],
