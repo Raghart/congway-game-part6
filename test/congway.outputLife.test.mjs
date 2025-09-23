@@ -1,8 +1,15 @@
-import { describe, test } from "vitest";
+import { afterEach, describe, test } from "vitest";
 import { Congway } from "../src/Congway.mjs";
+import { unlinkSync } from "node:fs";
 import { expect } from "chai";
+import { join } from "node:path";
 
 describe("the ouputLife method outputs in a RLE file the expected information", () => {
+    afterEach(() => {
+        const outputPath = join(__dirname, "..", "src", "blocks", "output.rle");
+        unlinkSync(outputPath);
+    });
+
     test("it creates an output.rle file with the expected info", () => {
         const congwayGame = new Congway("block", 1);
         congwayGame.outputLife();
