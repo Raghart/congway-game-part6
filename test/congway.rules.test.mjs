@@ -48,6 +48,7 @@ describe("the board plays according to the Congway Game's rules", () => {
             ["b","b","b"],
             ["b","b","b"],
         ]);
+        expect(congwayGame.checkForNeighbors(1,1)).to.equal(1);
     });
 
     test("An alive cell with only one neighbor in the right dies, as if by solitude", () => {
