@@ -17,7 +17,7 @@ describe("evolveLife transform the board X number of times", () => {
         );
     });
 
-    test("it returns the expected board when evolves a blinker X times", () => {
+    test("it returns the expected board when evolves a blinker 3 times", () => {
         const congwayGame = new Congway("blinker", 3);
         congwayGame.dropBlock();
 
@@ -26,6 +26,20 @@ describe("evolveLife transform the board X number of times", () => {
                 ["b","o","b","b"],
                 ["b","o","b","b"],
                 ["b","o","b","b"],
+                ["b","b","b","b"],
+            ]
+        );
+    });
+
+    test("it returns the expected board when evolves a blinker 4 times", () => {
+        const congwayGame = new Congway("blinker", 4);
+        congwayGame.dropBlock();
+
+        expect(congwayGame.evolveLife()).to.deep.equal(
+            [
+                ["b","b","b","b"],
+                ["o","o","o","b"],
+                ["b","b","b","b"],
                 ["b","b","b","b"],
             ]
         );
