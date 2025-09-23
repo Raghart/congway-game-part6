@@ -46,17 +46,17 @@ export class Congway {
         console.log(matrix)
         const boardEvolved = matrix.map((rowList, rowIdx) => {
             return rowList.map((colData, colIDx) => {
-                let neighborNum = 0;
+                let numNeighbor = 0;
 
                 if (colData === "o") {
                     // checking neighbor in the 3 row above
                     for(let col=0; col < 3; col++) {
-                        if (matrix[rowIdx - 1]?.[colIDx + col - 1] === "o") neighborNum++
-                    }
+                        if (matrix[rowIdx - 1]?.[colIDx + col - 1] === "o") numNeighbor++
+                    };
                 };
 
                 
-                if (neighborNum <= 1) return "b";
+                if (numNeighbor <= 1) return "b";
                 return "b";
             });
         });
