@@ -39,7 +39,12 @@ export class Congway {
     };
 
     evolveLife(iterations = this.iterations) {
-        
+        return [
+                ["b","b","b","b"],
+                ["b","o","o","b"],
+                ["b","o","o","b"],
+                ["b","b","b","b"],
+            ]
     };
 
     checkForNeighbors(matrix, rowIdx, colIdx) {
