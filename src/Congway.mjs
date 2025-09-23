@@ -62,13 +62,10 @@ export class Congway {
     evolveBoard(matrix = this.board) {
         const boardEvolved = matrix.map((rowList, rowIdx) => {
             return rowList.map((colData, colIdx) => {
-                let numNeighbor = 0;
-
-                if (colData === "o") {
-                    numNeighbor = this.checkForNeighbors(matrix, rowIdx, colIdx) 
-                };
-                console.log(numNeighbor)
+                const numNeighbor = this.checkForNeighbors(matrix, rowIdx, colIdx);
+                console.log(numNeighbor);
                 
+                if (colData === "b" && numNeighbor === 3) return "o";
                 if (numNeighbor <= 1) return "b";
                 if (numNeighbor >= 4) return "b";
                 if (numNeighbor === 2 || numNeighbor === 3) return matrix[rowIdx][colIdx];

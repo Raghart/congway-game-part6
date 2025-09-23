@@ -126,6 +126,7 @@ describe("the board plays according to the Congway Game's rules", () => {
         const congwayGame = new Congway("blinker");
         congwayGame.dropBlock();
         
+        console.log(congwayGame.evolveBoard())
         expect(congwayGame.evolveBoard()).to.deep.equal(
             [
                 ["b","o","b","b"],
