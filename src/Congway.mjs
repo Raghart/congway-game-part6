@@ -70,6 +70,7 @@ export class Congway {
                 console.log(numNeighbor)
                 
                 if (numNeighbor <= 1) return "b";
+                if (numNeighbor >= 4) return "b";
                 return "b";
             });
         });

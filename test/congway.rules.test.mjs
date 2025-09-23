@@ -86,4 +86,11 @@ describe("the board plays according to the Congway Game's rules", () => {
             ["b","b","b"],
         ]);
     });
+
+    test("the method checkForNeighbors returns the 4 nearby neighbors", () => {
+        const congwayGame = new Congway("block");
+        const testMatrix = [["o","o","o",],["o","o","b",],["b","b","b",]];
+
+        expect(congwayGame.checkForNeighbors(testMatrix,1,1)).to.equal(4);
+    });
 });
