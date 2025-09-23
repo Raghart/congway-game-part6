@@ -50,9 +50,8 @@ export class Congway {
 
                 if (colData === "o") {
                     for(let col=0; col < 3; col++) {
-                        if (matrix[rowIdx]?.[colIDx] === "o") neighborNum++
+                        if (matrix[rowIdx - 1]?.[colIDx + col - 1] === "o") neighborNum++
                     }
-                    neighborNum++
                 };
 
                 
