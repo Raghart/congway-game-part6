@@ -63,11 +63,32 @@ export class Congway {
         return numNeighbor;
     }
 
+    get boundingBoard() {
+        const rowsAlive = [];
+        const colsAlive = [];
+
+        this.board.forEach((row, rowIdx) => {
+            row.forEach((colData, colIdx) => {
+                if (colData === "o") {
+                    rowsAlive.push(rowIdx);
+                    colsAlive.push(colIdx);
+                }
+            });
+        });
+
+        return { maxRow: Math.max(...rowsAlive), maxCol: Math.min(...rowsAlive), 
+            minRow: Math.max(...colsAlive), minCol: Math.min(...colsAlive) };
+    }
+
+    get boardEcuation() {
+        return "2o$2o!";
+    }
+
     outputLife() {
         const outputPath = join(__dirname, "blocks", "output.rle");
         const outputHeader = "#N Output";
         const blockRules = "x = 2, y = 2, rule = B3/S23";
-        const blockEcuation = "2o$2o!";
+        const blockEcuation = this.boardEcuation;
         const outputSpecs = `${outputHeader}\n${blockRules}\n${blockEcuation}`;
         writeFileSync(outputPath, outputSpecs);
     }
