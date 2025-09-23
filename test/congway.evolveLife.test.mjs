@@ -44,4 +44,18 @@ describe("evolveLife transform the board X number of times", () => {
             ]
         );
     });
+
+    test("it returns the expected board when evolves a glider 2 times", () => {
+        const congwayGame = new Congway("glider", 2);
+        congwayGame.dropBlock();
+
+        expect(congwayGame.evolveLife()).to.deep.equal(
+            [
+                ["b","b","b","b"],
+                ["b","b","o","b"],
+                ["o","b","o","b"],
+                ["b","o","o","b"],
+            ]
+        );
+    });
 });
