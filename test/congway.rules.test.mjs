@@ -2,7 +2,7 @@ import { describe, test } from "vitest";
 import { Congway } from "../src/Congway.mjs";
 import { expect } from "chai";
 
-describe("it modifies the block inserted in the board according to the Congway Game's rules", () => {
+describe("the board plays according to the Congway Game's rules", () => {
     test("An alive cell with no neighbors dies, as if by solitude", () => {
         const congwayGame = new Congway("block");
         const testMatrix = [["b","b","b",],["b","o","b",],["b","b","b",]];
@@ -19,12 +19,12 @@ describe("it modifies the block inserted in the board according to the Congway G
         const congwayGame = new Congway("block");
         const testMatrix = [["b","o","b",],["b","o","b",],["b","b","b",]];
         
-        expect(congwayGame.checkForNeighbors(testMatrix,1,1)).to.equal(1);
         expect(congwayGame.evolveBoard(testMatrix)).to.deep.equal([
             ["b","b","b"],
             ["b","b","b"],
             ["b","b","b"],
         ]);
+        expect(congwayGame.checkForNeighbors(1,1)).to.equal(1);
     });
 
     test("An alive cell with only one neighbor in the upper left corner dies, as if by solitude", () => {
@@ -36,6 +36,7 @@ describe("it modifies the block inserted in the board according to the Congway G
             ["b","b","b"],
             ["b","b","b"],
         ]);
+        expect(congwayGame.checkForNeighbors(1,1)).to.equal(1);
     });
 
     test("An alive cell with only one neighbor in the up corner dies, as if by solitude", () => {
@@ -53,35 +54,35 @@ describe("it modifies the block inserted in the board according to the Congway G
         const congwayGame = new Congway("block");
         const testMatrix = [["b","b","b",],["b","o","o",],["b","b","b",]];
 
-        expect(congwayGame.checkForNeighbors(testMatrix,1,1)).to.equal(1);
         expect(congwayGame.evolveBoard(testMatrix)).to.deep.equal([
             ["b","b","b"],
             ["b","b","b"],
             ["b","b","b"],
         ]);
+        expect(congwayGame.checkForNeighbors(1,1)).to.equal(1);
     });
 
     test("An alive cell with only one neighbor in the left dies, as if by solitude", () => {
         const congwayGame = new Congway("block");
         const testMatrix = [["b","b","b",],["o","o","b",],["b","b","b",]];
 
-        expect(congwayGame.checkForNeighbors(testMatrix,1,1)).to.equal(1);
         expect(congwayGame.evolveBoard(testMatrix)).to.deep.equal([
             ["b","b","b"],
             ["b","b","b"],
             ["b","b","b"],
         ]);
+        expect(congwayGame.checkForNeighbors(1,1)).to.equal(1);
     });
 
     test("An alive cell with only one neighbor in the down corner dies, as if by solitude", () => {
         const congwayGame = new Congway("block");
         const testMatrix = [["b","b","b",],["b","o","b",],["b","b","o",]];
         
-        expect(congwayGame.checkForNeighbors(testMatrix,1,1)).to.equal(1);
         expect(congwayGame.evolveBoard(testMatrix)).to.deep.equal([
             ["b","b","b"],
             ["b","b","b"],
             ["b","b","b"],
         ]);
+        expect(congwayGame.checkForNeighbors(1,1)).to.equal(1);
     });
 });

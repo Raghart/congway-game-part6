@@ -42,25 +42,26 @@ export class Congway {
         
     };
 
-    checkForNeighbors(matrix, rowIdx, colIdx) {
+    checkForNeighbors(rowIdx, colIdx) {
         let numNeighbor = 0;
         for(let col=0; col < 3; col++) {
-            if (matrix[rowIdx - 1]?.[colIdx + col - 1] === "o") numNeighbor++
+            if (this.rleMatrix[rowIdx - 1]?.[colIdx + col - 1] === "o") numNeighbor++
         };
 
-        if (matrix[rowIdx]?.[colIdx + 1] === "o") numNeighbor++;
+        if (this.rleMatrix[rowIdx]?.[colIdx + 1] === "o") numNeighbor++;
 
-        if (matrix[rowIdx]?.[colIdx - 1] === "o") numNeighbor++;
+        if (this.rleMatrix[rowIdx]?.[colIdx - 1] === "o") numNeighbor++;
 
         for (let col=0; col < 3; col++) {
-            if(matrix[rowIdx + 1]?.[colIdx - 1 + col] === "o") numNeighbor++;
+            if(this.rleMatrix[rowIdx + 1]?.[colIdx - 1 + col] === "o") numNeighbor++;
         };
 
         return numNeighbor;
     }
 
     evolveBoard(matrix = this.rleMatrix) {
-        console.log(matrix)
+        console.log(matrix);
+        this.rleMatrix = matrix;
         const boardEvolved = matrix.map((rowList, rowIdx) => {
             return rowList.map((colData, colIdx) => {
                 let numNeighbor = 0;
