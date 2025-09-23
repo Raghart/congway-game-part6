@@ -55,6 +55,8 @@ export class Congway {
                     };
 
                     if (matrix[rowIdx]?.[colIDx + 1] === "o") numNeighbor++;
+
+                    if (matrix[rowIdx]?.[colIDx - 1] === "o") numNeighbor++;
                 };
                 console.log(numNeighbor)
                 
