@@ -44,19 +44,22 @@ export class Congway {
 
     evolveBoard(matrix = this.rleMatrix) {
         console.log(matrix)
-        const boardEvolved = matrix.map((rowList, rowIdx) => {
-            return rowList.map((colData, rowIdx) => {
-                let neighborNum = 0;
-
-                if (colData === "o") {
-                    
+        let neighborNum = 0;
+        for (let row = 0; row < matrix.length; row++) {
+            for (let col = 0; col < matrix[0].length ;col++) {
+                if (matrix[row][col] === "o") {
+                    // row above
+                    for (let upRow=0; upRow < 3; upRow++) {
+                        if (matrix[row - 1]?.[col - 1]) neighborNum++
+                    }
                 }
+            }
+        }
 
-                if (neighborNum <= 1) return "b";
-                return "b";
-            });
-        });
-
-        return boardEvolved;
+        return [
+            ["b","b","b"],
+            ["b","b","b"],
+            ["b","b","b"],
+        ];
     };
 };
