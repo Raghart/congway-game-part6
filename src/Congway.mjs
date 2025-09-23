@@ -59,7 +59,7 @@ export class Congway {
         return numNeighbor;
     }
 
-    evolveBoard(matrix = this.rleMatrix) {
+    evolveBoard(matrix = this.board) {
         const boardEvolved = matrix.map((rowList, rowIdx) => {
             return rowList.map((colData, colIdx) => {
                 let numNeighbor = 0;
