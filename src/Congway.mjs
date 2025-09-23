@@ -71,6 +71,7 @@ export class Congway {
                 
                 if (numNeighbor <= 1) return "b";
                 if (numNeighbor >= 4) return "b";
+                if (numNeighbor === 2 || numNeighbor === 3) return matrix[rowIdx][colIdx];
                 return "b";
             });
         });
