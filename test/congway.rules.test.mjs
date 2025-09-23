@@ -121,4 +121,18 @@ describe("the board plays according to the Congway Game's rules", () => {
             ]
         )
     });
+
+    test("evolving the blinker returns the expected matrix", () => {
+        const congwayGame = new Congway("blinker");
+        congwayGame.dropBlock();
+        
+        expect(congwayGame.evolveBoard()).to.deep.equal(
+            [
+                ["b","o","b","b"],
+                ["b","o","b","b"],
+                ["b","o","b","b"],
+                ["b","b","b","b"],
+            ]
+        )
+    });
 });
