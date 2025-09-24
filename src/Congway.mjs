@@ -87,6 +87,7 @@ export class Congway {
     get boardEcuation() {
         const { maxRow, minRow, maxCol, minCol } = this.boundingBoard;
         const newBoard = [];
+        const ecuation = [];
 
         for(let row = minRow; row <= maxRow; row++) {
             const newRow = [];
@@ -94,8 +95,15 @@ export class Congway {
                 newRow.push(this.board[row][col]);
             }
             newBoard.push(newRow);
-        };
-        
+        }; 
+
+        const ecuationParts = newBoard.map(row => row.reduce((acc, value) => {
+            if (!acc) return ({ name: value, repeated: 1 });
+            const exist = acc.find(obj => obj.name === value);
+            exist ? exist.repeated++ : acc.push({ name: value, repeated: 1 });
+            return acc;
+        },[]))
+
         return "2o$2o!";
     }
 
