@@ -132,7 +132,11 @@ export class Congway {
     outputLife() {
         this.dropBlock();
         this.evolveLife();
+        
+        const __filename = fileURLToPath(import.meta.url);
+        const __dirname = path.dirname(__filename);
         const outputPath = join(__dirname, "blocks", "output.rle");
+        
         const outputHeader = "#N Output";
         const blockRules = `x = ${this.newBounding[0].length}, y = ${this.newBounding.length}, rule = B3/S23`;
         const blockEcuation = this.boardEcuation;
