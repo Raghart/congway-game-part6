@@ -98,15 +98,21 @@ export class Congway {
         }; 
 
         const ecuationParts = newBoard.map(row => row.reduce((acc, value) => {
-            if (!acc) return ({ name: value, repeated: 1 });
-            const exist = acc.find(obj => obj.name === value);
-            exist ? exist.repeated++ : acc.push({ name: value, repeated: 1 });
+            if (!acc || acc[acc.length - 1]?.name !== value) {
+                return [({ name: value, count: 1 })]
+            } else {
+                acc[acc.length - 1].count++
+            };
+            
             return acc;
         },[]));
         
-        ecuationParts.forEach(ec => {
-            ecuation.push(ec.map(obj => `${obj.repeated}${obj.name}`))
-        })
+        ecuationParts.forEach(row => {
+            if (row.every(data => data.name === "o" || data.name === "b")) {
+                row.forEach(data => ecuation.push(`${data.count}${data.name}`))
+            }
+            
+        });
 
         return ecuation.join("$") + "!";
     }
