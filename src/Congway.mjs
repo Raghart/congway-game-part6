@@ -114,17 +114,22 @@ export class Congway {
         },[]));
         
         ecuationParts.forEach(row => {
-            if (row.every(data => data.name === "o" || data.name === "b")) {
-                row.forEach(data => ecuation.push(`${data.count}${data.name}`))
-            }
-            
-        });
+            if (row.every(data => (data.name === "o" && data.count > 1) || 
+                (data.name === "b" && data.count > 1))) {
+                row.forEach(data => ecuation.push(`${data.count}${data.name}`));
+            };
 
+            if (row.every(data => data.count === 1)) {
+                row.forEach(data => ecuation.push(data.name));
+            }
+        });
+        
         return ecuation.join("$") + "!";
     }
 
     outputLife() {
         this.dropBlock();
+        this.evolveLife();
         const outputPath = join(__dirname, "blocks", "output.rle");
         const outputHeader = "#N Output";
         const blockRules = `x = ${this.newBounding[0].length}, y = ${this.newBounding.length}, rule = B3/S23`;
