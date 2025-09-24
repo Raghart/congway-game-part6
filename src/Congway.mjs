@@ -102,9 +102,13 @@ export class Congway {
             const exist = acc.find(obj => obj.name === value);
             exist ? exist.repeated++ : acc.push({ name: value, repeated: 1 });
             return acc;
-        },[]))
+        },[]));
+        
+        ecuationParts.forEach(ec => {
+            ecuation.push(ec.map(obj => `${obj.repeated}${obj.name}`))
+        })
 
-        return "2o$2o!";
+        return ecuation.join("$") + "!";
     }
 
     outputLife() {
