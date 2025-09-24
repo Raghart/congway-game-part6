@@ -1,6 +1,5 @@
 import { readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
-import path from "node:path";
+import path, { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export class Congway {
@@ -14,9 +13,7 @@ export class Congway {
     get getBoard() { return this.board; };
 
     getRLE(filename = this.filename) {
-        const __filename = fileURLToPath(import.meta.url);
-        const __dirname = path.dirname(__filename);
-        const filePath = join(__dirname,"blocks",`${filename}.rle`);
+        const filePath = join(this.#dirName,"blocks",`${filename}.rle`);
         return readFileSync(filePath, "utf-8");
     };
 
@@ -27,6 +24,11 @@ export class Congway {
             case "#N Blinker": return [["o","o","o"]];
             case "#N Glider": return [["b","o","b"],["b","b","o"],["o","o","o"]];
         } 
+    };
+
+    get #dirName() {
+        const __filename = fileURLToPath(import.meta.url);
+        return path.dirname(__filename);
     };
 
     dropBlock() {
@@ -133,10 +135,7 @@ export class Congway {
         this.dropBlock();
         this.evolveLife();
         
-        const __filename = fileURLToPath(import.meta.url);
-        const __dirname = path.dirname(__filename);
-        const outputPath = join(__dirname, "blocks", "output.rle");
-        
+        const outputPath = join(this.#dirName, "blocks", "output.rle");
         const outputHeader = "#N Output";
         const blockRules = `x = ${this.newBounding[0].length}, y = ${this.newBounding.length}, rule = B3/S23`;
         const blockEcuation = this.boardEcuation;
