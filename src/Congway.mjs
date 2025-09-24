@@ -1,5 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 export class Congway {
     constructor(filename, iterations = 0) {
@@ -12,6 +14,8 @@ export class Congway {
     get getBoard() { return this.board; };
 
     getRLE(filename = this.filename) {
+        const __filename = fileURLToPath(import.meta.url);
+        const __dirname = path.dirname(__filename);
         const filePath = join(__dirname,"blocks",`${filename}.rle`);
         return readFileSync(filePath, "utf-8");
     };
