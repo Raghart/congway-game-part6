@@ -75,7 +75,7 @@ export class Congway {
                 }
             });
         });
-         
+
         const maxRow = Math.max(...rowsAlive);
         const maxCol = Math.max(...colsAlive);
         const minRow = Math.min(...rowsAlive); 
@@ -85,6 +85,17 @@ export class Congway {
     }
 
     get boardEcuation() {
+        const { maxRow, minRow, maxCol, minCol } = this.boundingBoard;
+        const newBoard = [];
+
+        for(let row = minRow; row <= maxRow; row++) {
+            const newRow = [];
+            for(let col = minCol; col <= maxCol; col++) {
+                newRow.push(this.board[row][col]);
+            }
+            newBoard.push(newRow);
+        };
+        
         return "2o$2o!";
     }
 
