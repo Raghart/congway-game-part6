@@ -84,10 +84,9 @@ export class Congway {
         return { maxRow, maxCol, minRow, minCol };
     }
 
-    get boardEcuation() {
+    get newBounding() {
         const { maxRow, minRow, maxCol, minCol } = this.boundingBoard;
         const newBoard = [];
-        const ecuation = [];
 
         for(let row = minRow; row <= maxRow; row++) {
             const newRow = [];
@@ -95,7 +94,14 @@ export class Congway {
                 newRow.push(this.board[row][col]);
             }
             newBoard.push(newRow);
-        }; 
+        };
+        
+        return newBoard;
+    }
+
+    get boardEcuation() {
+        const ecuation = [];
+        const newBoard = this.newBounding;
 
         const ecuationParts = newBoard.map(row => row.reduce((acc, value) => {
             if (!acc || acc[acc.length - 1]?.name !== value) {
@@ -121,16 +127,14 @@ export class Congway {
         this.dropBlock();
         const outputPath = join(__dirname, "blocks", "output.rle");
         const outputHeader = "#N Output";
-        const boundingNums = this.boundingBoard;
-
-        const blockRules = `x = ${boundingNums.maxCol}, y = ${boundingNums.maxRow}, rule = B3/S23`;
+        const blockRules = `x = ${this.newBounding[0].length}, y = ${this.newBounding.length}, rule = B3/S23`;
         const blockEcuation = this.boardEcuation;
         const outputSpecs = `${outputHeader}\n${blockRules}\n${blockEcuation}`;
         writeFileSync(outputPath, outputSpecs);
     }
 
     evolveBoard(matrix = this.board) {
-        const boardEvolved = matrix.map((rowList, rowIdx) => {
+        this.board = matrix.map((rowList, rowIdx) => {
             return rowList.map((colData, colIdx) => {
                 const numNeighbor = this.checkForNeighbors(matrix, rowIdx, colIdx);
                 
@@ -142,6 +146,6 @@ export class Congway {
             });
         });
 
-        return boardEvolved;
+        return this.board;
     };
 };
