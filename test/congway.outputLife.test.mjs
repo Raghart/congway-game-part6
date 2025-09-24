@@ -37,7 +37,7 @@ describe("the ouputLife method outputs in a RLE file the expected information", 
         expect(congwayGame.getRLE("output")).to.include("o$o$o!");
     });
 
-    test("it creates an output.rle file with a glider normal specs if no iteration", () => {
+    test("it creates an output.rle file with the regular specs for a glider if no iteration", () => {
         const congwayGame = new Congway("glider");
         congwayGame.outputLife();
 

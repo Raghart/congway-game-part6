@@ -104,8 +104,8 @@ export class Congway {
         const newBoard = this.newBounding;
 
         const ecuationParts = newBoard.map(row => row.reduce((acc, value) => {
-            if (!acc || acc[acc.length - 1]?.name !== value) {
-                return [({ name: value, count: 1 })]
+            if (!acc.length || acc[acc.length - 1]?.name !== value) {
+                acc.push({ name: value, count: 1 })
             } else {
                 acc[acc.length - 1].count++
             };
@@ -114,14 +114,12 @@ export class Congway {
         },[]));
         
         ecuationParts.forEach(row => {
-            if (row.every(data => (data.name === "o" && data.count > 1) || 
-                (data.name === "b" && data.count > 1))) {
-                row.forEach(data => ecuation.push(`${data.count}${data.name}`));
-            };
-
-            if (row.every(data => data.count === 1)) {
-                row.forEach(data => ecuation.push(data.name));
-            }
+            const ecuationRow = [];
+            row.forEach(data => {
+                if (data.count === 1) ecuationRow.push(`${data.name}`);
+                if (data.count >= 2) ecuationRow.push(`${data.count}${data.name}`);  
+            });
+            ecuation.push(ecuationRow.join(""));
         });
         
         return ecuation.join("$") + "!";
