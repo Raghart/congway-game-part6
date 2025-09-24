@@ -45,4 +45,13 @@ describe("the ouputLife method outputs in a RLE file the expected information", 
         expect(congwayGame.getRLE("output")).to.include("x = 3, y = 3, rule = B3/S23");
         expect(congwayGame.getRLE("output")).to.include("bob$2bo$3o!");
     });
+
+    test("it creates an output.rle file with the regular specs for a glider with 1 iteration", () => {
+        const congwayGame = new Congway("glider", 1);
+        congwayGame.outputLife();
+
+        expect(congwayGame.getRLE("output")).to.include("#N Output");
+        expect(congwayGame.getRLE("output")).to.include("x = 3, y = 3, rule = B3/S23");
+        expect(congwayGame.getRLE("output")).to.include("obo$b2o$bob!");
+    });
 });
