@@ -19,12 +19,21 @@ describe("the ouputLife method outputs in a RLE file the expected information", 
         expect(congwayGame.getRLE("output")).to.include("2o$2o!");
     });
 
-    test("it creates an output.rle file for a blinker with the expected info", () => {
+    test("it creates an output.rle file for a blinker with the expected info after 2 iterations", () => {
         const congwayGame = new Congway("blinker", 2);
         congwayGame.outputLife();
 
         expect(congwayGame.getRLE("output")).to.include("#N Output");
         expect(congwayGame.getRLE("output")).to.include("x = 3, y = 1, rule = B3/S23");
         expect(congwayGame.getRLE("output")).to.include("3o!");
+    });
+
+    test("it creates an output.rle file for a blinker with the expected info after 1 iteration", () => {
+        const congwayGame = new Congway("blinker", 1);
+        congwayGame.outputLife();
+
+        expect(congwayGame.getRLE("output")).to.include("#N Output");
+        expect(congwayGame.getRLE("output")).to.include("x = 1, y = 3, rule = B3/S23");
+        expect(congwayGame.getRLE("output")).to.include("o$o$o!");
     });
 });
